@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://dipmode.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* One place, above and below the waterline. Same in light and dark: the picture is the theme. */
 :root{color-scheme:light;--paper:#F6F4EF;--ink:#14182B;--muted:#5A5F72;--indigo:#1F3A6E;--deep:#182C57;--shallow:#33507F;--foam:#D5DEEE;--water:#3B8FD0;--red:#E5482D}
@@ -71,6 +71,7 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 .toy{background:var(--indigo);padding-block:clamp(36px,5vw,64px) 0}
 .toy .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,72px);align-items:center}
 .toy p{margin-top:16px;color:var(--foam);font-size:18px}
+.toy .sim{display:inline-block;margin:0 0 14px;padding:4px 14px;border-radius:99px;background:var(--foam);color:var(--indigo);font-weight:600;font-size:15px}
 .toy .say{color:#fff;font:700 clamp(22px,2.6vw,28px)/1.2 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;margin-top:26px;min-height:2.4em}
 .toy .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .toy .do button{min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--shallow);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
@@ -93,9 +94,10 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 </style>
 <section class="toy" id="play"><div class="in">
   <div>
+    <p class="sim">Simulation</p>
     <h2>Tap into Japanese</h2>
-    <p>Here’s an ordinary feed, mostly in English. Tap a clip to swap it for someone talking about the same thing in Japanese.</p>
-    <p><strong>The water is your score.</strong> The higher it gets, the more of your feed is in the language you’re learning. That’s what Dip helps you do for real.</p>
+    <p>This is a pretend feed, mostly in English. Tap a clip to swap it for someone talking about the same thing in Japanese.</p>
+    <p><strong>The water is your score.</strong> The higher it gets, the more of your feed is in the language you’re learning. In the app, you count clips in your own feed and Dip helps you raise it.</p>
     <p class="say" id="say" aria-live="polite">2 of 10 in Japanese. Kawa has wet feet.</p>
     <div class="do"><button type="button" id="all">Fill my feed</button><button type="button" id="none">Start again</button></div>
   </div>
@@ -104,7 +106,7 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
       <svg class="far" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#3B8FD0" d="M0 16Q50 0 100 16T200 16T300 16T400 16T500 16T600 16T700 16T800 16T900 16T1000 16T1100 16T1200 16V40H0Z"/></svg>
       <img src="img/kawa.svg" width="128" height="128" alt="">
       <svg class="near" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#2A4F8F" d="M0 16Q50 32 100 16T200 16T300 16T400 16T500 16T600 16T700 16T800 16T900 16T1000 16T1100 16T1200 16V40H0Z"/></svg>
-      <i></i><div class="pc" id="pc" aria-hidden="true"><span id="num">20%</span><small>of this feed is in Japanese</small></div>
+      <i></i><div class="pc" id="pc" aria-hidden="true"><span id="num">20%</span><small>of this pretend feed is in Japanese</small></div>
     </div>
     <div class="clips" id="clips" role="group" aria-label="Pretend feed. Press a clip to switch it to Japanese"></div>
   </div>
@@ -122,7 +124,7 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
   <h2>How it works</h2>
   <ol class="steps">
     <li><img src="img/clip.jpg" width="600" height="1067" alt="Dip screen suggesting a skater explaining an ollie, with a phrase to listen for"><h3>Start with one clip</h3><p>Pick three things you scroll for. Dip takes you straight to videos about one of them in your new language, with a phrase to listen for.</p></li>
-    <li><img src="img/feed.jpg" width="600" height="1067" alt="Dip screen offering a second profile just for Japanese"><h3>Build a feed that’s yours</h3><p>Dip walks you through a second profile just for your language and suggests people worth following. Your usual account stays as it is.</p></li>
+    <li><img src="img/feed.jpg" width="600" height="1067" alt="Dip screen offering a second profile just for Japanese"><h3>Build a feed that’s yours</h3><p>Dip walks you through a second profile just for your language and suggests people worth following. That makes it easier to keep practice apart from your usual feed.</p></li>
     <li><img src="img/home.jpg" width="600" height="1067" alt="Dip Home screen with the water at 77 percent"><h3>Watch the water rise</h3><p>Count a handful of clips every few days. The more you hear in your language, the higher the water. If it drops, Dip shows you how to bring it back.</p></li>
   </ol>
   <p class="note">Real app screens, with example numbers.</p>
@@ -177,9 +179,9 @@ fieldset input:checked+span{background:var(--indigo);color:#fff}fieldset input:f
 
 </main>
 <style>
-footer{background:var(--ink);padding-block:32px;font-size:15px;color:#AEB8CE}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}footer b{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#fff}
+footer{background:var(--ink);padding-block:32px;font-size:15px;color:#AEB8CE}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}footer b{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#fff}footer .links{display:flex;flex-wrap:wrap;gap:0 24px}footer .links>*{min-height:44px;display:inline-flex;align-items:center;gap:.3em}
 </style>
-<footer id="support"><div class="in"><b>dip</b><span id="contact"></span></div></footer>
+<footer id="support"><div class="in"><b>dip</b><span class="links"><a href="support/">Support</a><a href="privacy/">Privacy</a><span id="contact"></span></span></div></footer>
 
 <script>
 {

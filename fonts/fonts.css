@@ -1,0 +1,6 @@
+/* Inter, Space Grotesk and Noto Sans JP, all under the SIL Open Font License. Kept here so visitors' browsers contact nobody else.
+   notojp-900 holds only the characters in the pretend feed: rebuild it if the Japanese titles change. */
+@font-face{font-family:Inter;font-weight:400 500;font-display:swap;src:url(inter-400.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600 700;font-display:swap;src:url(inter-600.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:500 700;font-display:swap;src:url(grotesk-700.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans JP';font-weight:700 900;font-display:swap;src:url(notojp-900.woff2) format('woff2')}
