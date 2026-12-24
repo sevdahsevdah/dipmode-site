@@ -158,9 +158,9 @@ fieldset{border:0;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 fieldset label{position:relative}fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 fieldset span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:#E6E1D6;font-size:16px}
 fieldset input:checked+span{background:var(--indigo);color:#fff}fieldset input:focus-visible+span{outline:3px solid var(--water);outline-offset:2px}
-.join input[type=text]{width:100%;min-height:52px;border:2px solid #CFC8BA;border-radius:16px;background:#fff;color:var(--ink);font:400 17px Inter,sans-serif;padding:0 16px}
+.join input[type=text],.join input[type=email]{width:100%;min-height:52px;border:2px solid #CFC8BA;border-radius:16px;background:#fff;color:var(--ink);font:400 17px Inter,sans-serif;padding:0 16px}
 .join form .btn{width:100%;margin-top:20px}
-.join .after{font-size:16px;margin-top:16px}.join .after:empty{display:none}.after span{display:flex;flex-wrap:wrap;gap:4px 20px}.after a,.after button{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;color:var(--indigo);font:600 16px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.join .after{font-size:16px;margin-top:16px}.join .after:empty{display:none}.join .fineprint{font-size:14px;color:var(--muted);margin-top:14px}.fineprint a{color:inherit}
 @media(max-width:700px){.join .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="join" id="join"><div class="in">
@@ -171,9 +171,11 @@ fieldset input:checked+span{background:var(--indigo);color:#fff}fieldset input:f
     <fieldset><legend>I mostly scroll</legend><label><input type="radio" name="app" value="Instagram" checked><span>Instagram</span></label><label><input type="radio" name="app" value="TikTok"><span>TikTok</span></label><label><input type="radio" name="app" value="Both"><span>Both</span></label></fieldset>
     <label class="line" for="like">What do you always stop to watch?</label>
     <input id="like" name="like" type="text" maxlength="120" placeholder="Skating, cats, street food" autocomplete="off">
-    <button class="btn" type="submit">Ask to join</button>
-    <p class="after" id="after" hidden>Your email app should be open with everything filled in. Just press send.<span><a id="gmail" target="_blank" rel="noopener" href="#join">Use Gmail instead</a><button type="button" id="copy">Copy the message</button></span></p>
-    <p class="after" id="copied" role="status"></p>
+    <label class="line" for="email" style="margin-top:20px">Your email</label>
+    <input id="email" name="email" type="email" required maxlength="254" placeholder="you@example.com" autocomplete="email" inputmode="email">
+    <button class="btn" type="submit" id="send">Ask to join</button>
+    <p class="after" id="after" role="status"></p>
+    <p class="fineprint">We’ll use this to run the test and reply to you. <a href="privacy/">Privacy</a></p>
   </form>
 </div></section>
 
@@ -185,25 +187,27 @@ footer{background:var(--ink);padding-block:32px;font-size:15px;color:#AEB8CE}foo
 
 <script>
 {
-  // The form writes an email for the visitor to send. Nothing is sent or stored by this page.
+  // Sign-ups go to the "Dip sign-ups" Google Form in Will's account. The numbers are that form's questions.
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfjidkR49g-sS_jLxr0vj72iT07-Xzq7cx75-hi3zq3nUzFCA/formResponse';
+  const ENTRY = { email: 403065194, language: 1605269766, level: 1135670806, app: 945287778, like: 1913763780 };
   const EMAIL = 'willbotfield@gmail.com';
   const $ = (id) => document.getElementById(id), form = $('form');
   const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL;
   $('contact').replaceChildren('Questions? ', a);
-  const note = () => {
-    const f = new FormData(form);
-    return `Hi! I’d like to test Dip.\n\nLearning: ${f.get('language')}\nLevel: ${f.get('level')}\nI mostly scroll: ${f.get('app')}\nI always stop to watch: ${f.get('like').trim() || '(tell us here)'}\nMy iPhone model: `;
-  };
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const su = encodeURIComponent('Testing Dip'), body = encodeURIComponent(note());
-    $('gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${body}`;
-    $('after').hidden = false; $('copied').textContent = '';
-    location.href = `mailto:${EMAIL}?subject=${su}&body=${body}`;
-  });
-  $('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(note()); $('copied').textContent = `Copied. Paste it into an email to ${EMAIL}.`; }
-    catch { $('copied').textContent = `Couldn’t copy it here. Write to ${EMAIL} and tell us what you’re learning.`; }
+    const f = new FormData(form), body = new URLSearchParams();
+    for (const k in ENTRY) body.set('entry.' + ENTRY[k], f.get(k).trim());
+    $('send').disabled = true; $('send').textContent = 'Sending'; $('after').textContent = '';
+    try {
+      // Google doesn't let other sites read its reply, so this only catches a lost connection.
+      await fetch(FORM, { method: 'POST', mode: 'no-cors', body });
+      $('send').textContent = 'Sent';
+      $('after').textContent = `Thanks for asking to join. We’ll write to ${f.get('email').trim()} when there’s a spot.`;
+    } catch {
+      $('send').disabled = false; $('send').textContent = 'Try again';
+      $('after').textContent = `That didn’t send. Check your connection and try again, or write to ${EMAIL}.`;
+    }
   });
   // The pretend feed. Nothing here is sent or saved.
   const FEED = [['How to land an ollie', 'オーリーのコツ'], ['Cat who hates Mondays', '月曜日が嫌いな猫'], ['Five-minute ramen', '5分でできるラーメン'], ['Vintage haul', '古着の購入品紹介'], ['First day at work', 'バイト初日'], ['Gym fails', '筋トレ失敗談'], ['Street interviews', '街頭インタビュー'], ['Guitar riff, explained', 'ギターリフ解説'], ['Dating advice', '恋愛相談'], ['Train station snacks', '駅ナカグルメ']];
