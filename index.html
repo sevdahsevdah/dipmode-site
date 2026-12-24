@@ -149,13 +149,30 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 
 <style>
 .join{background:var(--shallow);padding-block:clamp(48px,7vw,88px)}
-.join .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px clamp(24px,5vw,72px);align-items:center}
-.join p{margin-top:16px;font-size:18px}.join .act{justify-self:end;text-align:right}
-@media(max-width:700px){.join .in{grid-template-columns:minmax(0,1fr)}.join .act{justify-self:start;text-align:left}}
+.join .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px clamp(24px,5vw,72px);align-items:start}
+.join p{margin-top:16px;font-size:18px}
+form{background:var(--paper);color:var(--ink);border-radius:32px;padding:clamp(22px,3vw,34px)}
+fieldset{border:0;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend,.line{font-weight:600;font-size:16px;margin-bottom:8px;padding:0;display:block}
+fieldset label{position:relative}fieldset input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:#E6E1D6;font-size:16px}
+fieldset input:checked+span{background:var(--indigo);color:#fff}fieldset input:focus-visible+span{outline:3px solid var(--water);outline-offset:2px}
+.join input[type=text]{width:100%;min-height:52px;border:2px solid #CFC8BA;border-radius:16px;background:#fff;color:var(--ink);font:400 17px Inter,sans-serif;padding:0 16px}
+.join form .btn{width:100%;margin-top:20px}
+.join .after{font-size:16px;margin-top:16px}.join .after:empty{display:none}.after span{display:flex;flex-wrap:wrap;gap:4px 20px}.after a,.after button{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;color:var(--indigo);font:600 16px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.join .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="join" id="join"><div class="in">
-  <div><h2>Be one of the first in</h2><p>We’re opening Dip to a small group on iPhone, starting with Japanese. Bring Instagram or TikTok and something you love watching. Learning another language? Tell us which one, so we know what to build next.</p></div>
-  <div class="act"><a class="btn" id="signup" href="#join" aria-disabled="true">Sign-ups open soon</a><p class="small" id="or" style="color:var(--foam);font-size:15px;margin-top:12px"></p></div>
+  <div><h2>Be one of the first in</h2><p>We’re opening Dip to a small group on iPhone, starting with Japanese. Bring Instagram or TikTok and something you love watching.</p><p>Learning another language? Pick it here, so we know what to build next.</p></div>
+  <form id="form">
+    <fieldset><legend>I’m learning</legend><label><input type="radio" name="language" value="Japanese" checked><span>Japanese</span></label><label><input type="radio" name="language" value="Korean"><span>Korean</span></label><label><input type="radio" name="language" value="Chinese"><span>Chinese</span></label><label><input type="radio" name="language" value="Spanish"><span>Spanish</span></label><label><input type="radio" name="language" value="French"><span>French</span></label><label><input type="radio" name="language" value="Another"><span>Another</span></label></fieldset>
+    <fieldset><legend>My level</legend><label><input type="radio" name="level" value="Brand new" checked><span>Brand new</span></label><label><input type="radio" name="level" value="I know some"><span>I know some</span></label><label><input type="radio" name="level" value="Comfortable"><span>Comfortable</span></label></fieldset>
+    <fieldset><legend>I mostly scroll</legend><label><input type="radio" name="app" value="Instagram" checked><span>Instagram</span></label><label><input type="radio" name="app" value="TikTok"><span>TikTok</span></label><label><input type="radio" name="app" value="Both"><span>Both</span></label></fieldset>
+    <label class="line" for="like">What do you always stop to watch?</label>
+    <input id="like" name="like" type="text" maxlength="120" placeholder="Skating, cats, street food" autocomplete="off">
+    <button class="btn" type="submit">Ask to join</button>
+    <p class="after" id="after" hidden>Your email app should be open with everything filled in. Just press send.<span><a id="gmail" target="_blank" rel="noopener" href="#join">Use Gmail instead</a><button type="button" id="copy">Copy the message</button></span></p>
+    <p class="after" id="copied" role="status"></p>
+  </form>
 </div></section>
 
 </main>
@@ -166,23 +183,31 @@ footer{background:var(--ink);padding-block:32px;font-size:15px;color:#AEB8CE}foo
 
 <script>
 {
-  // SIGNUP can hold a form link later. Without one, the button opens an email.
-  const SIGNUP = ''; // link to the sign-up form
+  // The form writes an email for the visitor to send. Nothing is sent or stored by this page.
   const EMAIL = 'willbotfield@gmail.com';
-  const ASK = 'Hi! I’d like to test Dip.\n\nMy iPhone model:\nLanguage I’m learning:\nMy level (new, some, comfortable):\nWhat I scroll for:\nI mostly use (Instagram / TikTok):\n';
-  const b = document.getElementById('signup');
-  const to = SIGNUP || (EMAIL && `mailto:${EMAIL}?subject=${encodeURIComponent('Testing Dip')}&body=${encodeURIComponent(ASK)}`);
-  if (EMAIL && !SIGNUP) document.getElementById('or').textContent = `Or write to ${EMAIL}`;
-  if (to) { b.href = to; b.removeAttribute('aria-disabled'); b.textContent = 'Ask to join'; }
-  if (EMAIL) {
-    const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL;
-    document.getElementById('contact').replaceChildren('Questions? ', a);
-  }
+  const $ = (id) => document.getElementById(id), form = $('form');
+  const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL;
+  $('contact').replaceChildren('Questions? ', a);
+  const note = () => {
+    const f = new FormData(form);
+    return `Hi! I’d like to test Dip.\n\nLearning: ${f.get('language')}\nLevel: ${f.get('level')}\nI mostly scroll: ${f.get('app')}\nI always stop to watch: ${f.get('like').trim() || '(tell us here)'}\nMy iPhone model: `;
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const su = encodeURIComponent('Testing Dip'), body = encodeURIComponent(note());
+    $('gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${body}`;
+    $('after').hidden = false; $('copied').textContent = '';
+    location.href = `mailto:${EMAIL}?subject=${su}&body=${body}`;
+  });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(note()); $('copied').textContent = `Copied. Paste it into an email to ${EMAIL}.`; }
+    catch { $('copied').textContent = `Couldn’t copy it here. Write to ${EMAIL} and tell us what you’re learning.`; }
+  });
   // The pretend feed. Nothing here is sent or saved.
   const FEED = [['How to land an ollie', 'オーリーのコツ'], ['Cat who hates Mondays', '月曜日が嫌いな猫'], ['Five-minute ramen', '5分でできるラーメン'], ['Vintage haul', '古着の購入品紹介'], ['First day at work', 'バイト初日'], ['Gym fails', '筋トレ失敗談'], ['Street interviews', '街頭インタビュー'], ['Guitar riff, explained', 'ギターリフ解説'], ['Dating advice', '恋愛相談'], ['Train station snacks', '駅ナカグルメ']];
   const SAY = ['0 of 10. Kawa is on dry land.', '1 of 10 in Japanese. A toe in.', '2 of 10 in Japanese. Kawa has wet feet.', '3 of 10. Warming up.', '4 of 10. This is a paddle.', 'Half and half. Now you’re swimming.', '6 of 10. Mostly Japanese.', '7 of 10. That’s a feed you can learn from.', '8 of 10. Deep water.', '9 of 10. Nearly there.', 'All ten. Same scroll, now it’s listening practice.'];
   let touched = false;
-  const on = new Set([0, 5]), $ = (id) => document.getElementById(id);
+  const on = new Set([0, 5]);
   $('clips').innerHTML = FEED.map((_, i) => `<button type="button" id="clip${i}"></button>`).join('');
   const draw = () => {
     FEED.forEach(([en, ja], i) => { const b = $('clip' + i), yes = on.has(i); b.innerHTML = yes ? `<span lang="ja">${ja}</span><small>${en}</small>` : en; b.classList.toggle('tap', !touched && i === 2); b.setAttribute('aria-pressed', yes); });
