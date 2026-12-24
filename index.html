@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Dip for Japanese learners</title>
-<meta name="claude:search" content="One-page website for Dip, an iPhone app that helps people hear more Japanese on Instagram Reels and TikTok. Visitors tap a pretend feed into Japanese and watch the water rise, see how it works in three app screens, read what it does with data, and ask to join the test. Cream sky above deep blue water, with an otter in a graduation cap floating at the surface. A landing page, app homepage or beta signup page.">
+<title>Dip: learn a language while you scroll</title>
+<meta name="claude:search" content="One-page website for Dip, an iPhone app that turns Instagram Reels and TikTok into language listening practice, starting with Japanese. Visitors tap a pretend feed into Japanese and watch the water rise, see three app screens and what Dip does, and ask to join. Cream sky above deep blue water with an otter in a graduation cap. A landing page, app homepage or beta signup page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Dip helps you find Japanese videos you actually want to watch on Instagram Reels and TikTok, and shows how much of your feed is in Japanese.">
-<meta property="og:title" content="Pick what you love. Hear it in Japanese.">
-<meta property="og:description" content="Dip helps you find Japanese videos you actually want to watch on Instagram Reels and TikTok.">
+<meta name="description" content="Dip turns Instagram Reels and TikTok into listening practice: real videos about things you love, in the language you’re learning. Starting with Japanese.">
+<meta property="og:title" content="Learn a language while you scroll.">
+<meta property="og:description" content="Dip turns Instagram Reels and TikTok into listening practice: real videos about things you love, in the language you’re learning. Starting with Japanese.">
 <meta property="og:image" content="https://dipmode.app/img/og.png">
 <meta property="og:url" content="https://dipmode.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@ nav{display:flex;align-items:center;gap:26px;padding-block:20px;font-weight:600;
 nav b{font:700 30px 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin-right:auto}
 nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:clamp(20px,5vw,56px)}
-.hero h1{font-size:clamp(42px,7.2vw,82px);letter-spacing:-.045em}
+.hero h1{font-size:clamp(42px,5.9vw,74px);letter-spacing:-.045em}
 .hero p{margin:22px 0 28px;font-size:19px;color:var(--muted);max-width:40ch}
 .hero .copy{padding-bottom:clamp(90px,11vw,150px);position:relative;z-index:3}
 .hero img{width:min(100%,400px);height:auto;justify-self:center;display:block;margin-bottom:-74px}
@@ -51,13 +51,13 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 </style>
 <header class="air" id="top">
   <div class="in">
-    <nav aria-label="Main"><b>dip</b><a class="opt" href="#play">Play</a><a class="opt" href="#how">How it works</a><a class="opt" href="#privacy">Privacy</a><a href="#support">Support</a></nav>
+    <nav aria-label="Main"><b>dip</b><a class="opt" href="#play">Try it</a><a class="opt" href="#how">How it works</a><a class="opt" href="#does">What you get</a><a href="#join">Join</a></nav>
     <div class="hero">
       <div class="copy">
-        <h1>Pick what you love. Hear it in Japanese.</h1>
-        <p>You already watch Reels and TikTok. Dip helps you find people speaking Japanese there, about things you actually like.</p>
+        <h1>Learn a language while you scroll.</h1>
+        <p>Dip turns Instagram Reels and TikTok into listening practice: real people, talking about things you already love, in the language you’re learning.</p>
         <a class="btn" href="#join">Join the iPhone test</a>
-        <span class="small">Free while we test. For Japanese learners at any level.</span>
+        <span class="small">Starting with Japanese, at any level. Free while we test.</span>
       </div>
       <img src="img/kawa.svg" width="400" height="400" alt="Kawa the otter, in a graduation cap, floating at the surface">
     </div>
@@ -82,25 +82,29 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 .level img{position:absolute;right:10px;top:-104px;width:128px;height:128px;animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(7px) rotate(-3deg)}}
 .pc{position:absolute;right:10px;top:32px;width:128px;text-align:center;color:#fff;font:700 46px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.05em}
+.pc small{display:block;margin-top:6px;font:600 13px/1.25 Inter,sans-serif;letter-spacing:0}
 .clips{position:absolute;inset:14px 160px 14px 14px;display:grid;grid-template-rows:repeat(10,minmax(0,1fr));gap:7px}
 .clips button{border:0;border-radius:14px;padding:0 16px;text-align:left;cursor:pointer;background:#DCD7CB;color:var(--ink);font:500 16px/1.2 Inter,sans-serif;transition:background .25s,transform .15s}
 .clips button:active{transform:scale(.97)}
+.clips small{display:block;font:500 12px/1.2 Inter,sans-serif;color:var(--muted)}
+.clips .tap::after{content:'Tap me';float:right;font:600 12px/1.6 Inter,sans-serif;color:#fff;background:var(--indigo);border-radius:99px;padding:0 9px}
 .clips [aria-pressed=true]{background:#fff;color:var(--indigo);font:900 18px/1.2 'Noto Sans JP',sans-serif;box-shadow:0 0 0 2px var(--water)}
-@media(max-width:700px){.toy .in{grid-template-columns:minmax(0,1fr)}.tank{height:580px}.clips{inset:10px 104px 10px 10px}.clips button{padding:0 12px;font-size:14px}.clips [aria-pressed=true]{font-size:15px}.level img{width:96px;height:96px;top:-80px;right:2px}.pc{width:96px;right:2px;font-size:32px}}
+@media(max-width:700px){.toy .in{grid-template-columns:minmax(0,1fr)}.tank{height:580px}.clips{inset:10px 104px 10px 10px}.clips button{padding:0 12px;font-size:14px}.clips [aria-pressed=true]{font-size:15px}.clips small{font-size:11px}.clips .tap::after{content:'Tap';padding:0 8px}.level img{width:96px;height:96px;top:-80px;right:2px}.pc{width:96px;right:2px;font-size:32px}}
 </style>
 <section class="toy" id="play"><div class="in">
   <div>
-    <h2>Go on, sink the feed</h2>
-    <p>Ten clips from an ordinary feed. Tap them into Japanese and see what the water does.</p>
-    <p class="say" id="say" aria-live="polite">Two in Japanese. Kawa has wet feet.</p>
-    <div class="do"><button type="button" id="all">Turn them all</button><button type="button" id="none">Start again</button></div>
+    <h2>Tap into Japanese</h2>
+    <p>Here’s an ordinary feed, mostly in English. Tap a clip to swap it for someone talking about the same thing in Japanese.</p>
+    <p><strong>The water is your score.</strong> The higher it gets, the more of your feed is in the language you’re learning. That’s what Dip helps you do for real.</p>
+    <p class="say" id="say" aria-live="polite">2 of 10 in Japanese. Kawa has wet feet.</p>
+    <div class="do"><button type="button" id="all">Fill my feed</button><button type="button" id="none">Start again</button></div>
   </div>
   <div class="tank" id="tank" style="--w:28">
     <div class="level">
       <svg class="far" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#3B8FD0" d="M0 16Q50 0 100 16T200 16T300 16T400 16T500 16T600 16T700 16T800 16T900 16T1000 16T1100 16T1200 16V40H0Z"/></svg>
       <img src="img/kawa.svg" width="128" height="128" alt="">
       <svg class="near" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#2A4F8F" d="M0 16Q50 32 100 16T200 16T300 16T400 16T500 16T600 16T700 16T800 16T900 16T1000 16T1100 16T1200 16V40H0Z"/></svg>
-      <i></i><div class="pc" id="pc" aria-hidden="true">20%</div>
+      <i></i><div class="pc" id="pc" aria-hidden="true"><span id="num">20%</span><small>of this feed is in Japanese</small></div>
     </div>
     <div class="clips" id="clips" role="group" aria-label="Pretend feed. Press a clip to switch it to Japanese"></div>
   </div>
@@ -115,28 +119,31 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 @media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:48px}.steps img{max-width:300px;margin-inline:auto}}
 </style>
 <section class="how" id="how"><div class="in">
-  <h2>From one clip to a whole feed</h2>
+  <h2>How it works</h2>
   <ol class="steps">
-    <li><img src="img/clip.jpg" width="600" height="1067" alt="Dip screen suggesting a skater explaining an ollie, with a phrase to listen for"><h3>Hear one clip first</h3><p>Choose three things you scroll for. Dip opens a Japanese search for one of them, with a phrase to listen for. No second account yet.</p></li>
-    <li><img src="img/feed.jpg" width="600" height="1067" alt="Dip screen offering a second profile just for Japanese"><h3>Build a feed that’s yours</h3><p>Liked it? Make a second profile just for Japanese. Dip suggests people to follow, and your usual account keeps its own feed.</p></li>
-    <li><img src="img/home.jpg" width="600" height="1067" alt="Dip Home screen with the water at 77 percent"><h3>Watch the water rise</h3><p>Every few days, count a handful of clips. The more of them are in Japanese, the higher the water. If it drops, Dip helps you bring it back.</p></li>
+    <li><img src="img/clip.jpg" width="600" height="1067" alt="Dip screen suggesting a skater explaining an ollie, with a phrase to listen for"><h3>Start with one clip</h3><p>Pick three things you scroll for. Dip takes you straight to videos about one of them in your new language, with a phrase to listen for.</p></li>
+    <li><img src="img/feed.jpg" width="600" height="1067" alt="Dip screen offering a second profile just for Japanese"><h3>Build a feed that’s yours</h3><p>Dip walks you through a second profile just for your language and suggests people worth following. Your usual account stays as it is.</p></li>
+    <li><img src="img/home.jpg" width="600" height="1067" alt="Dip Home screen with the water at 77 percent"><h3>Watch the water rise</h3><p>Count a handful of clips every few days. The more you hear in your language, the higher the water. If it drops, Dip shows you how to bring it back.</p></li>
   </ol>
-  <p class="note">These are real app screens with example numbers. What you see depends on what you watch.</p>
+  <p class="note">Real app screens, with example numbers.</p>
 </div></section>
 
 <style>
 .plain{background:var(--deep);padding-block:clamp(48px,7vw,96px)}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
-.pair dl{margin:0;display:grid;gap:26px}.pair dt{font:700 21px/1.2 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}.pair dd{margin:6px 0 0;color:var(--foam);max-width:60ch}
-@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+.plain .lead{margin-top:16px;font-size:19px;color:var(--foam)}
+.plain dl{margin:clamp(32px,5vw,56px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,44px) clamp(28px,6vw,80px)}.plain dt{font:700 24px/1.2 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}.plain dd{margin:6px 0 0;color:var(--foam);max-width:60ch}
+@media(max-width:700px){.plain dl{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="plain"><div class="in pair">
-  <h2>What Dip can and can’t do</h2>
+<section class="plain" id="does"><div class="in">
+  <h2>What Dip does for you</h2>
+  <p class="lead">You were going to scroll anyway. Dip makes it worth something.</p>
   <dl>
-    <div><dt>You do the tapping</dt><dd>Dip opens Instagram or TikTok to the right place. It never follows, likes, comments or scrolls for you.</dd></div>
-    <div><dt>Instagram and TikTok still choose the videos</dt><dd>Nobody can promise an all-Japanese feed. Dip helps you train yours, and shows you honestly how it’s going.</dd></div>
-    <div><dt>It’s for listening, alongside studying</dt><dd>Dip won’t teach you grammar. It gives you real Japanese to hear on the days you’d be scrolling anyway.</dd></div>
-    <div><dt>iPhone and Japanese first</dt><dd>Android and other languages come later, if this one works.</dd></div>
+    <div><dt>Finds things you’ll actually watch</dt><dd>Memes, food, skating, cats, drama. Dip starts from what you already like, so practice feels like your normal scroll.</dd></div>
+    <div><dt>Makes scrolling count</dt><dd>Start a dip before you scroll and the time adds up as listening practice, day after day.</dd></div>
+    <div><dt>Gets your ear used to real speech</dt><dd>Slang, jokes and people talking at full speed. The language as it’s spoken, beyond the textbook.</dd></div>
+    <div><dt>Keeps the phrases you catch</dt><dd>Save a word or phrase you heard and Dip brings it back later, so it sticks.</dd></div>
+    <div><dt>Shows you’re getting somewhere</dt><dd>See how much of your feed has changed, how long you’ve listened and what’s next on your path.</dd></div>
+    <div><dt>Fits the life you have</dt><dd>No lesson to schedule. Five minutes in line for coffee is five minutes of listening.</dd></div>
   </dl>
 </div></section>
 
@@ -147,59 +154,45 @@ nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
 @media(max-width:700px){.join .in{grid-template-columns:minmax(0,1fr)}.join .act{justify-self:start;text-align:left}}
 </style>
 <section class="join" id="join"><div class="in">
-  <div><h2>Try it for a week</h2><p>We’re looking for a small first group. You need an iPhone, Instagram or TikTok, and some interest in Japanese. It takes about ten minutes on day one, then four short counts across the week.</p></div>
+  <div><h2>Be one of the first in</h2><p>We’re opening Dip to a small group on iPhone, starting with Japanese. Bring Instagram or TikTok and something you love watching. Learning another language? Tell us which one, so we know what to build next.</p></div>
   <div class="act"><a class="btn" id="signup" href="#join" aria-disabled="true">Sign-ups open soon</a><p class="small" id="or" style="color:var(--foam);font-size:15px;margin-top:12px"></p></div>
 </div></section>
 
-<style>
-.fine{background:var(--ink);padding-block:clamp(48px,7vw,88px)}
-.fine .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,80px)}
-.fine h2{font-size:32px;margin-bottom:18px}.fine p+p{margin-top:14px}.fine p{color:var(--foam)}
-footer{background:var(--ink);padding-bottom:40px;font-size:15px;color:#AEB8CE}footer .in{border-top:1px solid var(--shallow);padding-top:24px}
-@media(max-width:700px){.fine .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="fine"><div class="in">
-  <div id="privacy"><h2>Your data stays on your phone</h2>
-    <p>Dip has no account to create during the test. Your interests, counts, minutes and saved words are kept on your iPhone, and deleting Dip removes them.</p>
-    <p>Dip never asks for your Instagram or TikTok password, and it can’t see what you watch. The numbers are the ones you enter.</p>
-    <p>Testers can choose to send us an activity log. It leaves out your name, your handle, your interests and what you searched for.</p>
-  </div>
-  <div id="support"><h2>Need a hand?</h2>
-    <p>Tell us what you tapped, what you expected and what happened. Please leave out passwords.</p>
-    <p id="contact">Write to hello@dipmode.app.</p>
-  </div>
-</div></section>
 </main>
-<footer><div class="in">Dip is an independent project. It isn’t made or endorsed by Instagram, TikTok or Apple.</div></footer>
+<style>
+footer{background:var(--ink);padding-block:32px;font-size:15px;color:#AEB8CE}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}footer b{font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#fff}
+</style>
+<footer id="support"><div class="in"><b>dip</b><span id="contact"></span></div></footer>
 
 <script>
 {
   // SIGNUP can hold a form link later. Without one, the button opens an email.
   const SIGNUP = ''; // link to the sign-up form
-  const EMAIL = 'hello@dipmode.app';
-  const ASK = 'Hi! I’d like to test Dip.\n\nMy iPhone model:\nMy Japanese level (new, some, comfortable):\nWhat I scroll for:\nI mostly use (Instagram / TikTok):\n';
+  const EMAIL = 'willbotfield@gmail.com';
+  const ASK = 'Hi! I’d like to test Dip.\n\nMy iPhone model:\nLanguage I’m learning:\nMy level (new, some, comfortable):\nWhat I scroll for:\nI mostly use (Instagram / TikTok):\n';
   const b = document.getElementById('signup');
   const to = SIGNUP || (EMAIL && `mailto:${EMAIL}?subject=${encodeURIComponent('Testing Dip')}&body=${encodeURIComponent(ASK)}`);
-  if (EMAIL && !SIGNUP) document.getElementById('or').textContent = `Or write to ${EMAIL}. We only use your address for the test.`;
+  if (EMAIL && !SIGNUP) document.getElementById('or').textContent = `Or write to ${EMAIL}`;
   if (to) { b.href = to; b.removeAttribute('aria-disabled'); b.textContent = 'Ask to join'; }
   if (EMAIL) {
     const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL;
-    document.getElementById('contact').replaceChildren('Write to ', a, '.');
+    document.getElementById('contact').replaceChildren('Questions? ', a);
   }
   // The pretend feed. Nothing here is sent or saved.
   const FEED = [['How to land an ollie', 'オーリーのコツ'], ['Cat who hates Mondays', '月曜日が嫌いな猫'], ['Five-minute ramen', '5分でできるラーメン'], ['Vintage haul', '古着の購入品紹介'], ['First day at work', 'バイト初日'], ['Gym fails', '筋トレ失敗談'], ['Street interviews', '街頭インタビュー'], ['Guitar riff, explained', 'ギターリフ解説'], ['Dating advice', '恋愛相談'], ['Train station snacks', '駅ナカグルメ']];
-  const SAY = ['All English. Kawa is on dry land.', 'One in Japanese. A toe in.', 'Two in Japanese. Kawa has wet feet.', 'Three. Warming up.', 'Four. This is a paddle.', 'Half and half. Now you’re swimming.', 'Six. Mostly Japanese.', 'Seven. That’s a feed you can learn from.', 'Eight. Deep water.', 'Nine. Nearly under.', 'All ten. Kawa’s home.'];
+  const SAY = ['0 of 10. Kawa is on dry land.', '1 of 10 in Japanese. A toe in.', '2 of 10 in Japanese. Kawa has wet feet.', '3 of 10. Warming up.', '4 of 10. This is a paddle.', 'Half and half. Now you’re swimming.', '6 of 10. Mostly Japanese.', '7 of 10. That’s a feed you can learn from.', '8 of 10. Deep water.', '9 of 10. Nearly there.', 'All ten. Same scroll, now it’s listening practice.'];
+  let touched = false;
   const on = new Set([0, 5]), $ = (id) => document.getElementById(id);
   $('clips').innerHTML = FEED.map((_, i) => `<button type="button" id="clip${i}"></button>`).join('');
   const draw = () => {
-    FEED.forEach(([en, ja], i) => { const b = $('clip' + i), yes = on.has(i); b.textContent = yes ? ja : en; b.lang = yes ? 'ja' : 'en'; b.setAttribute('aria-pressed', yes); });
+    FEED.forEach(([en, ja], i) => { const b = $('clip' + i), yes = on.has(i); b.innerHTML = yes ? `<span lang="ja">${ja}</span><small>${en}</small>` : en; b.classList.toggle('tap', !touched && i === 2); b.setAttribute('aria-pressed', yes); });
     $('tank').style.setProperty('--w', 15 + on.size * 6.5);
-    $('pc').textContent = on.size * 10 + '%';
+    $('num').textContent = on.size * 10 + '%';
     $('say').textContent = SAY[on.size];
   };
-  FEED.forEach((_, i) => $('clip' + i).addEventListener('click', () => { on.has(i) ? on.delete(i) : on.add(i); draw(); }));
+  FEED.forEach((_, i) => $('clip' + i).addEventListener('click', () => { touched = true; on.has(i) ? on.delete(i) : on.add(i); draw(); }));
   let run = 0;
-  const each = (fill) => { const id = ++run; FEED.forEach((_, i) => setTimeout(() => { if (id !== run) return; fill ? on.add(i) : on.delete(i); draw(); }, i * 70)); };
+  const each = (fill) => { touched = true; const id = ++run; FEED.forEach((_, i) => setTimeout(() => { if (id !== run) return; fill ? on.add(i) : on.delete(i); draw(); }, i * 70)); };
   $('all').addEventListener('click', () => each(true));
   $('none').addEventListener('click', () => each(false));
   draw();
