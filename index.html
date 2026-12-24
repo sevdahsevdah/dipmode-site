@@ -166,7 +166,7 @@ footer{background:var(--ink);padding-bottom:40px;font-size:15px;color:#AEB8CE}fo
   </div>
   <div id="support"><h2>Need a hand?</h2>
     <p>Tell us what you tapped, what you expected and what happened. Please leave out passwords.</p>
-    <p id="contact">Our contact address goes here before the site is public.</p>
+    <p id="contact">Write to hello@dipmode.app.</p>
   </div>
 </div></section>
 </main>
@@ -174,9 +174,9 @@ footer{background:var(--ink);padding-bottom:40px;font-size:15px;color:#AEB8CE}fo
 
 <script>
 {
-  // Fill these in before the site goes public. Empty means the page says so instead of pretending.
+  // SIGNUP can hold a form link later. Without one, the button opens an email.
   const SIGNUP = ''; // link to the sign-up form
-  const EMAIL = '';  // public support address, not a personal one
+  const EMAIL = 'hello@dipmode.app';
   const ASK = 'Hi! I’d like to test Dip.\n\nMy iPhone model:\nMy Japanese level (new, some, comfortable):\nWhat I scroll for:\nI mostly use (Instagram / TikTok):\n';
   const b = document.getElementById('signup');
   const to = SIGNUP || (EMAIL && `mailto:${EMAIL}?subject=${encodeURIComponent('Testing Dip')}&body=${encodeURIComponent(ASK)}`);
